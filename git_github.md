@@ -73,4 +73,11 @@ git才会记录这个文件被删除的版本变化。
 再执行  
 `git push -u origin main`  
 
-就好啦 😁😁❤️
+就连接好啦 😁😁❤️
+
+之后有修改文件时，执行以下命令即可将修改的文件提交到github上：
+```bash
+git add .
+git commit -m "提交信息"
+git push
+```
