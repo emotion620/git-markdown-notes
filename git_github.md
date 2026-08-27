@@ -58,3 +58,19 @@ git才会记录这个文件被删除的版本变化。
 |--:|--:|--:|--:|
 | ↓       | ↓        | ↓     |    ↓|
 |Git     | 分支      |强制改名   | 新名字|
+
+`git push -u origin main`
+|git    |push   |   -u    |   origin  |    main|
+ |--:|--:|--:|--:|--:|
+| ↓       | ↓        | ↓     |    ↓|    ↓|
+|Git     | 推送     | 建立关联    | 远程仓库    | 分支|
+
+>如果出现这种问题:  
+>error: failed to push some refs to 'https://github.com/emotion620/git-markdown-notes'  
+
+即出现 README 冲突，需要先拉取远程更新：  
+`git pull origin main --allow-unrelated-histories`
+再执行  
+`git push -u origin main`  
+
+就好啦 😁😁❤️
