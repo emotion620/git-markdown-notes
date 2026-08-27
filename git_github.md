@@ -7,13 +7,54 @@
 ```bash
 git init
 ```  
-会创建一个.git的隐藏文件夹，里面存放了git管理项目所需要的所有文件。
+会创建一个.git的隐藏文件夹，里面存放了git管理项目所需要的所有文件。  
 
-### git中档案的几种状态：  
+每次文件修改后，执行以下命令：
+```bash
+git add 文件名
+git commit -m "提交信息"
+```
+则会将修改的文件提交到git管理中，并在本地仓库中保存。
+
+#### git中文件的几种状态：  
 
 |状态|说明|
 |--:|--:|
-|untracked |未跟踪的档案| `git add`转为staged状态
-|staged   |已暂存的档案|  `git commit`转为committed状态
-|committed|已提交的档案|  
-|modified|已修改的档案|
+|untracked |未跟踪的文件| 
+|staged   |已暂存的文件|  
+|committed|已提交的文件|  
+|modified|已修改的文件|  
+
+`git add`    转为staged状态  
+`git commit` 转为committed状态
+
+#### HEAD 和 master
+
+HEAD是一个指针，指向当前分支的最新提交。
+master是git默认的分支名称，指向最新提交的分支。  
+在github上，master分支的名称已经被改为main分支。  
+>简单来说，HEAD:我在哪个分支，
+>而 master/main:这个分支叫什么。
+
+#### Git 追踪的是文件内容的版本变化；而不是简单地“盯着这个文件”。
+
+例如将文件删除时，还需要将删除的文件提交到git中，  
+git才会记录这个文件被删除的版本变化。
+
+#### 如何忽略不用管理的文件  
+
+在项目的根目录下创建一个.gitignore文件  
+`*后缀名`表示忽略所有该后缀名的文件，  
+`文件名`表示忽略该文件，  
+`文件夹名/`表示忽略该文件夹下的所有文件。 
+
+## github 管理项目
+
+`git remote add origin https://github.com/emotion620/git-markdown-notes`  
+连接远程仓库，origin是远程仓库的别名，可以自定义。
+`git branch -M main`
+将本地分支名称改为main，和github上的默认分支名称一致。  
+|git     |branch   |  -M     |  main|
+|--:|--:|--:|--:|
+| ↓       | ↓        | ↓     |    ↓|
+|Git     | 分支      |强制改名   | 新名字|
