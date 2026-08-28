@@ -48,6 +48,16 @@ git才会记录这个文件被删除的版本变化。
 `文件名`表示忽略该文件，  
 `文件夹名/`表示忽略该文件夹以及该文件夹下的所有文件。 
 
+#### .gitignore 的规则  
+
+已经被·git管理的文件，修改后不会被.gitignore忽略。
+需要先将该文件从git管理中删除，执行以下命令：
+```bash
+git rm --cached 文件名
+```
+这样就会从 Git 的追踪列表中删除，但保留我电脑上的文件。  
+之后再将该文件加入.gitignore中，就不会再被git管理了。
+
 ## github 管理项目
 
 `git remote add origin https://github.com/emotion620/git-markdown-notes`  
@@ -96,4 +106,4 @@ git clone 本身就会自动完成 git init 类似的工作
 把远程仓库地址记录下来  
 把远程仓库的 Git 历史一起下载下来  
 自动建立 origin 远程仓库  
-所以不用``git init``，直接``git clone``就可以了。
+所以不用``git init``，直接``git clone``就可以了。  
